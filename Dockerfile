@@ -1,5 +1,5 @@
 # Use a lightweight Python base
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
 
 
 # Install the project into `/app`
@@ -16,6 +16,7 @@ ENV UV_NO_DEV=1
 
 # Ensure installed tools can be executed out of the box
 ENV UV_TOOL_BIN_DIR=/usr/local/bin
+ENV PYTHONUNBUFFERED=1
 
 
 # Install the project's dependencies using the lockfile and settings
@@ -35,8 +36,4 @@ ENV PATH="/app/.venv/bin:$PATH"
 # Reset the entrypoint, don't invoke `uv`
 ENTRYPOINT []
 
-# # Use the non-root user to run our application
-# USER nonroot
-
-# Run your script
 CMD ["uv", "run", "main.py"]

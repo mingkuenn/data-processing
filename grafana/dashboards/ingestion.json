@@ -1,0 +1,16 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {"title": "Published market messages / second", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}, "targets": [{"expr": "sum by (symbol) (rate(market_messages_published_total[1m]))", "legendFormat": "{{symbol}}"}]},
+    {"title": "Stored market messages / second", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}, "targets": [{"expr": "sum by (symbol) (rate(market_messages_stored_total[1m]))", "legendFormat": "{{symbol}}"}]},
+    {"title": "Producer-to-writer throughput", "type": "stat", "gridPos": {"h": 6, "w": 8, "x": 0, "y": 8}, "targets": [{"expr": "sum(rate(market_messages_stored_total[5m]))", "legendFormat": "stored / sec"}]},
+    {"title": "Last market event age", "type": "timeseries", "gridPos": {"h": 8, "w": 16, "x": 8, "y": 8}, "targets": [{"expr": "time() - market_last_event_timestamp_seconds", "legendFormat": "{{symbol}}"}]}
+  ],
+  "schemaVersion": 39,
+  "tags": ["market", "ingestion"],
+  "templating": {"list": []},
+  "time": {"from": "now-30m", "to": "now"},
+  "title": "Market ingestion",
+  "version": 1
+}
