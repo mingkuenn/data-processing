@@ -5,12 +5,15 @@ description = "Real-time market data ingestion, storage, risk, and analytics pip
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "aio-pika>=10.0.1",
     "clickhouse-connect>=0.8.18",
     "confluent-kafka>=2.8.0",
     "matplotlib>=3.11.1",
     "mplfinance>=0.12.10b0",
+    "pika>=1.4.4",
     "psycopg-pool>=3.3.0",
     "psycopg[binary]>=3.3.2",
+    "pydantic>=2.13.4",
     "python-dotenv>=1.2.1",
     "seaborn>=0.13.2",
     "websocket-client>=1.9.0",
